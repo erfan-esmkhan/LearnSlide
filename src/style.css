@@ -516,3 +516,98 @@ footer{color:var(--muted);background:var(--surface);border-color:var(--line);box
 :root[data-theme=dark] .auth-welcome-panel{background:linear-gradient(150deg,#0D3B37,#0F5F58 58%,#0D9488)}
 :root[data-theme=dark] .auth-card-modern .auth-link{color:#5EEAD4}
 @media(max-width:760px){.auth-layout-modern{grid-template-columns:1fr}.auth-welcome-panel{background:linear-gradient(150deg,#134E4A,#0F5F58 58%,#0D9488)}}
+
+
+/* LIGHT MODE READABILITY FIX — override legacy dark-glass rules */
+:root[data-theme="light"]{
+ color-scheme:light;
+ --bg:#F8FAFC;--surface:#FFFFFF;--text:#0F172A;--muted:#475569;--line:#E2E8F0;
+}
+:root[data-theme="light"] body,
+:root[data-theme="light"] .app-shell{color:#0F172A;background-color:#F8FAFC}
+:root[data-theme="light"] .app-shell :is(h1,h2,h3,h4,h5,h6,p,span,small,strong,b,label,li,td,th){
+ color:inherit;
+}
+:root[data-theme="light"] .app-shell :is(.brand,.hero-copy,.hero-card,.feature-card,.lesson-sidebar,.lesson-slide,.library-item,.empty-state,.quiz-card,.profile-card,.account-stat,.account-tip,.auth-card-modern,.auth-card){
+ color:#0F172A;
+}
+:root[data-theme="light"] .app-shell :is(.brand small,.hero-copy>p,.hero-card p,.hero-card>small,.section-heading p,.dropzone p,.file-types span,.feature-card p,.side-label,.side-slide,.sidebar-bottom small,.slide-kicker,.slide-foot,.slide-text p,.keyboard-hint,.library>p,.library-item small,.empty-state p,.account-stat span,.account-tip p,.auth-card-modern>p,.auth-card-modern label,.profile-identity span,.counter,.trust-row,.processing-hint){
+ color:#475569;
+}
+:root[data-theme="light"] .topbar{background:#134E4A;border-color:#0F3F3B}
+:root[data-theme="light"] .topbar .brand,
+:root[data-theme="light"] .topbar a,
+:root[data-theme="light"] .topbar button{color:#F0FDFA}
+:root[data-theme="light"] .topbar .brand small{color:#CCFBF1}
+:root[data-theme="light"] .brand-accent{color:#5EEAD4}
+:root[data-theme="light"] nav{color:#CCFBF1}
+:root[data-theme="light"] nav .active,
+:root[data-theme="light"] nav button:hover,
+:root[data-theme="light"] nav a:hover{color:#FFFFFF;background:rgba(45,212,191,.16)}
+:root[data-theme="light"] .hero h1 em{background:linear-gradient(90deg,#0D9488,#2DD4BF);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="light"] .eyebrow,
+:root[data-theme="light"] .hero .eyebrow,
+:root[data-theme="light"] .account-page .eyebrow,
+:root[data-theme="light"] .brand-accent{color:#0D9488}
+:root[data-theme="light"] .hero-card{background:linear-gradient(145deg,#FFFFFF,#F0FDFA);border-color:#CCFBF1}
+:root[data-theme="light"] .hero-card>small strong{color:#0D9488}
+:root[data-theme="light"] .floating-note{
+ color:#134E4A;background:#FFFFFF;border:1px solid #CCFBF1;
+ box-shadow:0 12px 35px rgba(15,23,42,.1);backdrop-filter:none;
+}
+:root[data-theme="light"] .note-a,
+:root[data-theme="light"] .note-b,
+:root[data-theme="light"] .sparkle{color:#0D9488}
+:root[data-theme="light"] .mini-graphic{background:linear-gradient(135deg,#CCFBF1,#F0FDFA);border-color:#99F6E4}
+:root[data-theme="light"] .graphic-lines i{background:rgba(13,148,136,.25)}
+:root[data-theme="light"] .graphic-circle{color:#FFFFFF}
+:root[data-theme="light"] .dropzone{background:#FFFFFF;border-color:rgba(13,148,136,.42)}
+:root[data-theme="light"] .step-label{color:#475569;background:#F8FAFC}
+:root[data-theme="light"] .feature-icon,
+:root[data-theme="light"] .feature-icon.coral,
+:root[data-theme="light"] .feature-icon.teal,
+:root[data-theme="light"] .feature-icon.yellow{color:#0D9488!important;background:#CCFBF1!important}
+:root[data-theme="light"] .side-slide.selected{color:#134E4A;background:#CCFBF1}
+:root[data-theme="light"] .side-slide span{color:#64748B}
+:root[data-theme="light"] .side-slide.selected span{color:#0D9488}
+:root[data-theme="light"] .visual-panel{color:#134E4A;background:linear-gradient(145deg,#CCFBF1,#F0FDFA)}
+:root[data-theme="light"] .visual-orb{color:#FFFFFF}
+:root[data-theme="light"] .quiz-options button{color:#0F172A;background:#F8FAFC;border-color:#E2E8F0}
+:root[data-theme="light"] .quiz-options button.chosen{color:#134E4A;background:#CCFBF1;border-color:#0D9488}
+:root[data-theme="light"] .quiz-options button.correct{color:#115E59!important;background:#CCFBF1!important}
+:root[data-theme="light"] .quiz-options button.wrong{color:#BE123C!important;background:#FFF1F2!important}
+:root[data-theme="light"] .answer-explain{color:#134E4A;background:#CCFBF1}
+:root[data-theme="light"] .quiz-result{color:#134E4A;background:#CCFBF1}
+:root[data-theme="light"] .library-item strong,
+:root[data-theme="light"] .library-icon,
+:root[data-theme="light"] .upload-icon,
+:root[data-theme="light"] .auth-link{color:#0D9488}
+:root[data-theme="light"] .account-stat strong{color:#0D9488}
+:root[data-theme="light"] .account-tip{background:linear-gradient(145deg,#CCFBF1,#FFFFFF)}
+:root[data-theme="light"] .profile-fields input,
+:root[data-theme="light"] .auth-card-modern input{
+ color:#0F172A;background:#F8FAFC;border-color:#CBD5E1;
+}
+:root[data-theme="light"] .profile-fields input::placeholder,
+:root[data-theme="light"] .auth-card-modern input::placeholder{color:#64748B}
+:root[data-theme="light"] .auth-mode-switch{background:#F1F5F9;border-color:#E2E8F0}
+:root[data-theme="light"] .auth-mode-switch button{color:#475569}
+:root[data-theme="light"] .auth-mode-switch button.selected{color:#134E4A;background:#FFFFFF}
+:root[data-theme="light"] .auth-welcome-panel{color:#F8FAFC;background:linear-gradient(150deg,#134E4A,#0F5F58 58%,#0D9488)}
+:root[data-theme="light"] .auth-welcome-panel :is(h2,p,span,small){color:#F0FDFA}
+:root[data-theme="light"] .auth-welcome-panel h2 em{color:#99F6E4}
+:root[data-theme="light"] .auth-welcome-kicker,
+:root[data-theme="light"] .auth-welcome-foot{color:#99F6E4}
+:root[data-theme="light"] .auth-welcome-symbol{color:#5EEAD4}
+:root[data-theme="light"] .primary,
+:root[data-theme="light"] .primary span{color:#FFFFFF}
+:root[data-theme="light"] .text-btn{color:#134E4A}
+:root[data-theme="light"] .text-btn span{color:#0D9488}
+:root[data-theme="light"] footer{color:#475569;background:#FFFFFF}
+:root[data-theme="light"] .footer-brand,
+:root[data-theme="light"] .footer-credit strong{color:#0F172A}
+:root[data-theme="light"] .footer-brand i,
+:root[data-theme="light"] .footer-social a span{color:#0D9488}
+:root[data-theme="light"] .footer-credit b{color:#0F766E}
+:root[data-theme="light"] .footer-social a{color:#0F172A;background:#F8FAFC;border-color:#E2E8F0}
+:root[data-theme="light"] .theme-btn{color:#0F172A;background:#FFFFFF;border-color:#E2E8F0}
