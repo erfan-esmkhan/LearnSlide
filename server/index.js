@@ -21,9 +21,9 @@ if (!process.env.GEMINI_API_KEY) {
 }
 const app = express();
 const port = process.env.PORT || 8787;
-const maxMb = Number(process.env.MAX_FILE_MB || 20);
+const maxMb = Number(process.env.MAX_FILE_MB || 4);
 app.use(cors());
-app.use(express.json({ limit: '18mb' }));
+app.use(express.json({ limit: '4mb' }));
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: maxMb * 1024 * 1024 } });
 
 function splitIntoChunks(text, max = 1250) {
@@ -168,7 +168,16 @@ app.use((err, _req, res, _next) => {
   console.error(err); res.status(500).json({ error: 'خطای داخلی سرور.' });
 });
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const dist = path.resolve(__dirname, '../dist');
-if (fs.existsSync(dist)) { app.use(express.static(dist)); app.get('*', (_req, res) => res.sendFile(path.join(dist, 'index.html'))); }
-app.listen(port, () => console.log(`LearnSlide API running on http://localhost:${port}`));
+// Vercel imports this Express app as a serverless function.
+// Keep the local development server available for "npm run dev".
+if (process.env.VERCEL !== '1') {
+  const __dirname = path.dirname(fileURLToPath(import.meta.url));
+  const dist = path.resolve(__dirname, '../dist');
+  if (fs.existsSync(dist)) {
+    app.use(express.static(dist));
+    app.get('*', (_req, res) => res.sendFile(path.join(dist, 'index.html')));
+  }
+  app.listen(port, () => console.log(`LearnSlide API running on http://localhost:${port}`));
+}
+
+export default app;
