@@ -7,6 +7,11 @@ import { createClient } from '@supabase/supabase-js';
 import './style.css';
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString();
 
+const PDF_OPTIONS = {
+  cMapUrl: `https://unpkg.com/pdfjs-dist@${pdfjsLib.version}/cmaps/`,
+  cMapPacked: true,
+};
+
 const API_BASE = import.meta.env.VITE_API_URL || '';
 
 const sample = { title: 'مبانی یادگیری عمیق', aiUsed: false, slides: [
@@ -37,7 +42,7 @@ function App(){
  const quizQuestion=chapterQuestions[quizIndex];
  const chooseFile=f=>{if(!f)return;const ext=f.name.toLowerCase().split('.').pop();if(!['pdf','docx'].includes(ext)){alert('لطفاً فایل PDF یا DOCX انتخاب کن.');return}if(f.size>20*1024*1024){alert('حداکثر حجم فایل ۲۰ مگابایت است.');return}setFile(f)};
  async function renderPdfSupplement(pdfFile, runOcr=false){
-  const bytes=await pdfFile.arrayBuffer(); const doc=await pdfjsLib.getDocument({data:bytes}).promise; const pages=[]; let ocrText=''; let worker=null;
+  const bytes=await pdfFile.arrayBuffer(); const doc=await pdfjsLib.getDocument({data:bytes, options:PDF_OPTIONS}).promise; const pages=[]; let ocrText=''; let worker=null;
   if(runOcr) worker=await createWorker('fas');
   try{for(let n=1;n<=doc.numPages && (!runOcr || n<=35);n++){const page=await doc.getPage(n);const viewport=page.getViewport({scale:1.15});const canvas=document.createElement('canvas');const ctx=canvas.getContext('2d');canvas.width=viewport.width;canvas.height=viewport.height;await page.render({canvasContext:ctx,viewport}).promise;if(n<=4)pages.push(canvas.toDataURL('image/jpeg',0.62));if(runOcr){setBusyLabel(`تشخیص متن اسکن‌شده · صفحه ${n} از ${doc.numPages}`);const result=await worker.recognize(canvas);ocrText+=`\n\n${result.data.text||''}`;} } }finally{if(worker)await worker.terminate();}
   return {visualPages:pages,ocrText:ocrText.trim()};
