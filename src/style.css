@@ -611,3 +611,122 @@ footer{color:var(--muted);background:var(--surface);border-color:var(--line);box
 :root[data-theme="light"] .footer-credit b{color:#0F766E}
 :root[data-theme="light"] .footer-social a{color:#0F172A;background:#F8FAFC;border-color:#E2E8F0}
 :root[data-theme="light"] .theme-btn{color:#0F172A;background:#FFFFFF;border-color:#E2E8F0}
+
+
+/* ==========================================================
+   RESPONSIVE LAYOUT + MOBILE NAVIGATION
+   ========================================================== */
+html,body,#root{width:100%;min-height:100%;max-width:100%}
+body{overflow-x:hidden}
+img,svg,video,canvas{max-width:100%}
+.app-shell{width:100%;min-width:0;overflow-x:clip}
+.app-shell main,.app-shell section,.app-shell article,.app-shell aside{min-width:0}
+.topbar{position:relative;z-index:30;gap:16px}
+.topbar nav{align-items:center;justify-content:center;min-width:0}
+.topbar nav button,.topbar nav a{white-space:nowrap;border-radius:9px;padding:9px 11px;transition:background .18s,color .18s}
+.topbar nav .active{color:#fff;background:rgba(45,212,191,.18)}
+.mobile-menu-btn{display:none;align-items:center;justify-content:center;flex-direction:column;gap:5px;width:40px;height:40px;flex:none;border:1px solid rgba(240,253,250,.25);border-radius:11px;background:rgba(255,255,255,.08);color:#F0FDFA}
+.mobile-menu-btn span{display:block;width:17px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
+.menu-open .mobile-menu-btn span:first-child{transform:translateY(7px) rotate(45deg)}
+.menu-open .mobile-menu-btn span:nth-child(2){opacity:0}
+.menu-open .mobile-menu-btn span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.top-actions{flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.hero-copy,.hero-art,.slide-stage,.slide-text,.profile-card,.account-side,.auth-card-modern{min-width:0}
+.hero-copy>p,.slide-text p,.slide-text li,.feature-card p,.auth-card-modern>p{overflow-wrap:anywhere}
+.library-item-row{display:flex;align-items:center;gap:10px;width:100%;max-width:650px}
+.library-item-row .library-item{min-width:0;flex:1}
+.library-item-row .delete-course{flex:none}
+.cloud-list{min-width:0}
+.account-layout,.auth-layout-modern{min-width:0}
+.auth-layout-modern>*{min-width:0}
+.study-head-actions{display:flex;align-items:center;gap:12px;min-width:0}
+@media(max-width:900px){
+ .topbar{width:calc(100% - 36px)}
+ .topbar nav{gap:8px}
+ .topbar nav button,.topbar nav a{padding:8px;font-size:12px}
+ .hero{gap:24px}
+ .study-wrap{width:calc(100% - 36px)}
+ .account-layout{grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr)}
+ .auth-layout-modern{width:min(720px,calc(100% - 36px))}
+}
+@media(max-width:680px){
+ .topbar{height:70px;width:calc(100% - 28px);justify-content:space-between;gap:10px}
+ .mobile-menu-btn{display:flex;order:2}
+ .topbar nav{display:none;position:absolute;top:calc(100% + 9px);right:0;left:0;z-index:50;flex-direction:column;align-items:stretch;gap:5px;padding:10px;border:1px solid rgba(45,212,191,.25);border-radius:15px;background:#134E4A;box-shadow:0 18px 38px rgba(2,20,18,.28)}
+ .topbar.menu-open nav{display:flex}
+ .topbar nav button,.topbar nav a{display:flex;align-items:center;width:100%;min-height:43px;padding:10px 13px;text-align:right;font-size:13px}
+ .topbar nav .active{background:rgba(45,212,191,.2)}
+ .top-actions{order:3;gap:6px}
+ .brand{order:1;margin-left:auto}
+ .hero{grid-template-columns:minmax(0,1fr);padding:28px 0 42px;gap:4px}
+ .hero-art{grid-row:auto;height:270px;width:100%;max-width:420px;margin:0 auto}
+ .hero-copy{width:100%}
+ .hero h1{font-size:clamp(30px,8vw,40px);letter-spacing:-.7px;line-height:1.55}
+ .trust-row{flex-wrap:wrap;row-gap:12px}
+ .avatar-stack{flex-basis:100%;justify-content:center}
+ .section-heading{align-items:flex-start;gap:12px}
+ .section-heading h2{line-height:1.5}
+ .section-heading p{line-height:1.9}
+ .feature-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .study-wrap{width:calc(100% - 28px);margin:20px auto 48px}
+ .study-head{align-items:flex-start;gap:10px}
+ .study-head>div:nth-child(2){flex:1;min-width:0}
+ .study-head h2{overflow-wrap:anywhere}
+ .study-head-actions{width:100%;justify-content:space-between;flex-wrap:wrap}
+ .counter{margin-right:0}
+ .study-layout{grid-template-columns:minmax(0,1fr)}
+ .lesson-sidebar{display:block;min-height:0;padding:13px}
+ .lesson-sidebar .side-label,.lesson-sidebar .chapter-name{display:block}
+ .lesson-sidebar .side-slide{display:inline-flex;max-width:100%;margin:2px;vertical-align:top}
+ .lesson-sidebar .sidebar-bottom{display:none}
+ .lesson-slide{padding:17px}
+ .slide-content{grid-template-columns:minmax(0,1fr);padding:22px 0;gap:14px}
+ .slide-text h1{font-size:clamp(21px,6vw,27px);overflow-wrap:anywhere}
+ .slide-text p{line-height:2}
+ .visual-panel{width:100%;height:175px}
+ .slide-controls{gap:8px;flex-wrap:wrap}
+ .slide-controls .dots{order:3;flex-basis:100%;justify-content:center}
+ .slide-controls>button{flex:1;min-width:0}
+ .library{padding-top:38px}
+ .library h1{font-size:clamp(26px,7vw,34px)}
+ .library-item{padding:13px;gap:9px}
+ .library-item span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+ .account-layout{grid-template-columns:minmax(0,1fr)}
+ .auth-layout-modern{grid-template-columns:minmax(0,1fr);width:calc(100% - 28px);margin:20px auto 42px}
+ .auth-welcome-panel{padding:24px 22px}
+ .auth-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .auth-card-modern{padding:28px 22px}
+ footer{display:flex;align-items:center;justify-content:center;text-align:center;gap:12px 18px;padding:22px 16px}
+ footer>span{max-width:100%}
+ .footer-social{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+}
+@media(max-width:420px){
+ .wrap{width:calc(100% - 26px)}
+ .topbar{width:calc(100% - 24px)}
+ .brand{font-size:14px;gap:7px}
+ .brand small{font-size:8px}
+ .brand-mark{width:32px;height:32px}
+ .theme-btn,.avatar{width:32px;height:32px}
+ .hero-art{height:245px;transform:scale(.94);transform-origin:center}
+ .hero-buttons{width:100%;gap:10px}
+ .hero-buttons .primary,.hero-buttons .text-btn{flex:1;min-width:0}
+ .trust-row{gap:9px;font-size:9px}
+ .section-heading{flex-direction:column}
+ .section-heading .step-label{align-self:flex-start}
+ .dropzone{padding:15px 12px}
+ .generate-btn{width:100%;min-width:0}
+ .study-head-actions .outline-btn{flex:1}
+ .slide-controls .primary,.slide-controls .outline-btn{padding:10px 8px;font-size:10px}
+ .quiz-overlay{padding:12px}
+ .quiz-card{padding:25px 18px}
+ .library-item-row{gap:6px}
+ .library-item-row .delete-course{padding:8px}
+ .auth-benefits{grid-template-columns:minmax(0,1fr)}
+ .auth-card-modern{padding:24px 17px}
+ .footer-credit{display:block!important}
+ .footer-social a{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
